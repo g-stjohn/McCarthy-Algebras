@@ -1,0 +1,37 @@
+% Saved by Prover9-Mace4 Version 0.5C, October 2026 (Dec 2009 LADR).
+
+set(ignore_option_dependencies). % GUI handles dependencies
+
+if(Prover9). % Options for Prover9
+  assign(max_seconds, 60).
+end_if.
+
+if(Mace4).   % Options for Mace4
+  assign(max_seconds, 60).
+end_if.
+
+formulas(assumptions).
+
+%Sufficient identities to obtain C-algebras / constant-free McCarthy algebras
+%%i-band axioms
+x * (y * z) = (x * y) * z.				%associativity                  
+x * x = x.						%idempotency
+x'' = x.						%involution
+x + y = (x' * y')'.					%De Morgan dual
+%%sufficient assumptions to obtain C-algebras
+x * (x + y) = x.					%left-absorption
+x * y = x * (x' + y).					%left-divisibility
+(x + x') * y = (x * y) + (x' * y).			%right-decomposition
+(x + x') * (y + y') = (y + y') * (x + x').		%local-unit commutativity
+
+end_of_list.
+
+formulas(goals).
+
+%remaining identities needed to obtain C-algebras via Guzman-Squier (1990)
+(x + y) * z = (x * z) + (x' * (y * z)).			%right-paradistributivity
+(x * y) + (y * x) = (y * x) + (x * y).			%wk-commutativity
+x * (y + z) = (x * y) + (x * z).			%left-distributivity
+
+end_of_list.
+
